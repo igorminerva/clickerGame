@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basic Clicker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <span id="prestige-display" class="prestige-badge">Prestige: 0</span>
+            <span id="multiplier-display" class="multiplier-badge">+0% Gold</span>
+        </div>
+        <div class="header-right">
+            <button onclick="saveGame()">Save</button>
+            <button onclick="loadGame()">Load</button>
+            <button onclick="resetGame()">Reset</button>
+            <span id="save-status"></span>
+        </div>
+    </div>
+
+    <!-- Prestige Bar -->
+    <div class="prestige-section">
+        <div class="prestige-info">
+            <span>Prestige Progress</span>
+            <span id="prestige-progress-text">0 / 1 Trillion</span>
+        </div>
+        <div class="progress-bar-container">
+            <div id="prestige-progress-bar" class="progress-bar"></div>
+        </div>
+        <button id="prestige-btn" class="prestige-btn" onclick="prestige()">
+            PRESTIGE! (Reset for +10% bonus)
+        </button>
+    </div>
+
+    <!-- Main Game -->
+    <div class="game-container">
+        <div class="score-section">
+            <div id="gold-display">0</div>
+            <div class="stats">
+                <span id="gps-display">0</span> gold/sec | 
+                <span id="gpc-display">1</span> gold/click
+            </div>
+            <button id="click-btn">CLICK ME</button>
+        </div>
+
+        <div class="shop-section">
+            <h3>UPGRADES</h3>
+            <div id="shop-container" class="shop-grid"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Panel -->
+    <div class="achievements-section">
+        <h3>ACHIEVEMENTS <span id="achievement-count">0/0</span></h3>
+        <div id="achievements-container" class="achievements-grid"></div>
+    </div>
+
+    <!-- Modular JavaScript Files -->
+    <script src="js/config.js"></script>
+    <script src="js/GameState.js"></script>
+    <script src="js/UpgradeSystem.js"></script>
+    <script src="js/PrestigeSystem.js"></script>
+    <script src="js/AchievementSystem.js"></script>
+    <script src="js/SecurityManager.js"></script>
+    <script src="js/StorageManager.js"></script>
+    <script src="js/UIManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
