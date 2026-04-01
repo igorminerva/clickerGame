@@ -79,6 +79,79 @@ class UIManager {
         this.renderAchievements();
     }
 
+    // Tab switching functionality
+    switchTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active from all buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            // Mark the correct button as active
+            if (btn.textContent.toLowerCase().includes(tabName.substring(0, 3))) {
+                btn.classList.add('active');
+            }
+        });
+
+        // Show selected tab
+        const selectedTab = document.getElementById(`${tabName}-tab`);
+        if (selectedTab) {
+            selectedTab.classList.add('active');
+        }
+
+        // Update stats if switching to stats tab
+        if (tabName === 'stats') {
+            this.updateStats();
+        }
+    }
+
+    // Update statistics display
+    updateStats() {
+        // Calculate various stats
+        const totalGold = this.gameState.stats.totalGoldEarned;
+        const goldSpent = totalGold - this.gameState.game.gold;
+        const playTimeSeconds = this.gameState.stats.totalPlayTime;
+        const playTimeFormatted = this.formatPlayTime(playTimeSeconds);
+        const achievementPercent = achievementSystem.getUnlockedCount();
+        const achievementTotal = achievementSystem.getTotalCount();
+
+        // Update stat cards
+        const statElements = {
+            'stat-total-clicks': this.gameState.stats.totalClicks.toLocaleString(),
+            'stat-total-gold': totalGold.toLocaleString(),
+            'stat-gold-spent': goldSpent.toLocaleString(),
+            'stat-playtime': playTimeFormatted,
+            'stat-upgrades': this.gameState.stats.upgradesPurchased.toLocaleString(),
+            'stat-prestige-count': this.gameState.game.prestigeCount.toLocaleString(),
+            'stat-achievements': `${achievementPercent}/${achievementTotal}`,
+            'stat-gps': this.gameState.game.goldPerSecond.toLocaleString()
+        };
+
+        Object.entries(statElements).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value;
+            }
+        });
+    }
+
+    // Format play time from seconds
+    formatPlayTime(seconds) {
+        const hours = Math.floor(seconds / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+
+        if (hours > 0) {
+            return `${hours}h ${minutes}m`;
+        } else if (minutes > 0) {
+            return `${minutes}m ${secs}s`;
+        } else {
+            return `${secs}s`;
+        }
+    }
+
     updateUI() {
         const multiplier = prestigeSystem.getMultiplier();
         
@@ -103,6 +176,21 @@ class UIManager {
         const progress = Math.min(100, (this.gameState.game.gold / threshold) * 100);
         const progressPercent = this.gameState.game.gold >= threshold ? "100" : progress.toFixed(2);
         
+        // Update mini prestige bar in header
+        const progressBarMini = document.getElementById("prestige-progress-bar-mini");
+        const progressTextMini = document.getElementById("prestige-progress-text-mini");
+        
+        if (progressBarMini) progressBarMini.style.width = `${progressPercent}%`;
+        if (progressTextMini) {
+            const goldStr = Math.floor(this.gameState.game.gold) > 1e12 ? 
+                `${(Math.floor(this.gameState.game.gold) / 1e12).toFixed(1)}T` :
+                (Math.floor(this.gameState.game.gold) > 1e9 ? 
+                    `${(Math.floor(this.gameState.game.gold) / 1e9).toFixed(1)}B` :
+                    Math.floor(this.gameState.game.gold).toLocaleString());
+            progressTextMini.textContent = `${goldStr} / 1T`;
+        }
+        
+        // Update old prestige bar (for backwards compatibility)
         const progressBar = document.getElementById("prestige-progress-bar");
         const progressText = document.getElementById("prestige-progress-text");
         
@@ -111,6 +199,8 @@ class UIManager {
         
         // Prestige button
         const prestigeBtn = document.getElementById("prestige-btn");
+        const prestigeBtnMini = document.querySelector(".prestige-btn-mini");
+        
         if (prestigeBtn) {
             if (prestigeSystem.canPrestige()) {
                 prestigeBtn.classList.add("available");
@@ -118,6 +208,14 @@ class UIManager {
             } else {
                 prestigeBtn.classList.remove("available");
                 prestigeBtn.textContent = `Need ${threshold.toLocaleString()} gold to prestige`;
+            }
+        }
+        
+        if (prestigeBtnMini) {
+            if (prestigeSystem.canPrestige()) {
+                prestigeBtnMini.classList.add("available");
+            } else {
+                prestigeBtnMini.classList.remove("available");
             }
         }
         
@@ -136,6 +234,9 @@ class UIManager {
                 countSpan.textContent = upgrade.count;
             }
         });
+
+        // Update stats display
+        this.updateStats();
     }
 
     renderShop() {

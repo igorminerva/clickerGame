@@ -12,6 +12,17 @@
         <div class="header-left">
             <span id="prestige-display" class="prestige-badge">Prestige: 0</span>
             <span id="multiplier-display" class="multiplier-badge">+0% Gold</span>
+            <div class="prestige-bar-mini">
+                <div class="prestige-bar-label">
+                    <span id="prestige-progress-text-mini">0 / 1T</span>
+                </div>
+                <div class="progress-bar-container-mini">
+                    <div id="prestige-progress-bar-mini" class="progress-bar-mini"></div>
+                </div>
+            </div>
+            <button id="prestige-btn" class="prestige-btn-mini" onclick="prestige()">
+                PRESTIGE
+            </button>
         </div>
         <div class="header-right">
             <button onclick="saveGame()">Save</button>
@@ -21,22 +32,9 @@
         </div>
     </div>
 
-    <!-- Prestige Bar -->
-    <div class="prestige-section">
-        <div class="prestige-info">
-            <span>Prestige Progress</span>
-            <span id="prestige-progress-text">0 / 1 Trillion</span>
-        </div>
-        <div class="progress-bar-container">
-            <div id="prestige-progress-bar" class="progress-bar"></div>
-        </div>
-        <button id="prestige-btn" class="prestige-btn" onclick="prestige()">
-            PRESTIGE! (Reset for +10% bonus)
-        </button>
-    </div>
-
-    <!-- Main Game -->
+    <!-- Main Game Container -->
     <div class="game-container">
+        <!-- LEFT: Click Section -->
         <div class="score-section">
             <div id="gold-display">0</div>
             <div class="stats">
@@ -46,16 +44,63 @@
             <button id="click-btn">CLICK ME</button>
         </div>
 
+        <!-- MIDDLE: Tabs Section -->
+        <div class="tabs-section">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('stats')">📊 STATS</button>
+                <button class="tab-btn" onclick="switchTab('achievements')">🏆 ACHIEVEMENTS</button>
+            </div>
+
+            <!-- Stats Tab -->
+            <div id="stats-tab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Total Clicks</h4>
+                        <p id="stat-total-clicks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Gold Earned</h4>
+                        <p id="stat-total-gold">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Gold Spent</h4>
+                        <p id="stat-gold-spent">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Play Time</h4>
+                        <p id="stat-playtime">0s</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Upgrades Bought</h4>
+                        <p id="stat-upgrades">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Prestige Count</h4>
+                        <p id="stat-prestige-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Achievement Progress</h4>
+                        <p id="stat-achievements">0/0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Session Gold/Sec</h4>
+                        <p id="stat-gps">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div id="achievements-tab" class="tab-content">
+                <div id="achievements-container" class="achievements-grid"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Shop Section -->
         <div class="shop-section">
             <h3>UPGRADES</h3>
             <div id="shop-container" class="shop-grid"></div>
         </div>
-    </div>
-
-    <!-- Achievements Panel -->
-    <div class="achievements-section">
-        <h3>ACHIEVEMENTS <span id="achievement-count">0/0</span></h3>
-        <div id="achievements-container" class="achievements-grid"></div>
     </div>
 
     <!-- Modular JavaScript Files -->

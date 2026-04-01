@@ -52,5 +52,56 @@ function startGameLoops() {
     });
 }
 
+// Global event handlers
+function handleClick() {
+    uiManager.handleClick();
+}
+
+function saveGame() {
+    storageManager.save(false);
+}
+
+function loadGame() {
+    const loadResult = storageManager.load();
+    if (loadResult.corrupted) {
+        uiManager.showSaveStatus("Save file corrupted!");
+    } else {
+        uiManager.showSaveStatus("Game loaded!");
+        uiManager.renderShop();
+        uiManager.renderAchievements();
+        uiManager.updateUI();
+    }
+}
+
+function resetGame() {
+    if (confirm("Are you sure you want to reset the game? This cannot be undone.")) {
+        gameState.reset();
+        storageManager.save(false);
+        uiManager.renderShop();
+        uiManager.renderAchievements();
+        uiManager.updateUI();
+        uiManager.showSaveStatus("Game reset!");
+    }
+}
+
+function prestige() {
+    if (prestigeSystem.canPrestige()) {
+        prestigeSystem.prestige();
+        gameState.reset();
+        storageManager.save(false);
+        uiManager.renderShop();
+        uiManager.renderAchievements();
+        uiManager.updateUI();
+        uiManager.showSaveStatus("Prestiged!");
+    } else {
+        const threshold = prestigeSystem.getThreshold();
+        uiManager.showSaveStatus(`Need ${threshold.toLocaleString()} gold to prestige`);
+    }
+}
+
+function switchTab(tabName) {
+    uiManager.switchTab(tabName);
+}
+
 // Start the game when DOM is ready
 document.addEventListener("DOMContentLoaded", init);
